@@ -1,0 +1,78 @@
+/* Material Symbols base settings */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* View transition animations */
+.view-section {
+    display: none;
+    animation: fadeIn 0.25s ease-out;
+}
+.view-section.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal animations */
+.modal-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+.modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-card {
+    transform: scale(0.95) translateY(12px);
+    opacity: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+.modal-backdrop.open .modal-card {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Toast animations */
+.toast {
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast.show {
+    transform: translateX(0);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c4c6ce; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #74777e; }
+
+/* Drag-and-drop zone active state */
+.drop-zone.drag-over {
+    border-color: #122A44 !important;
+    background-color: rgba(18, 42, 68, 0.05) !important;
+}
+
+/* Nav link active indicator */
+.nav-link.active {
+    color: #e7c08d;
+    font-weight: 700;
+    border-left: 4px solid #fed6a2;
+    background: rgba(218, 227, 244, 0.1);
+    opacity: 0.9;
+}
+
+/* Responsive sidebar */
+@media (max-width: 768px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main-content { margin-left: 0 !important; }
+    #topbar { padding-left: 16px !important; }
+}

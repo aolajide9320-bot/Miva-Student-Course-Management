@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MIVA Course Tracker — Student Course Management System</title>
+    <meta name="description" content="A Student Course Management System for recording and managing semester courses. COS 201 Programming I — Mid-Semester Lab Assessment Project." />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Config: Academic Precision Design System -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00152c",
+                        "primary-container": "#122a44",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#7b92b1",
+                        "secondary": "#76592f",
+                        "secondary-container": "#fed6a2",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#795c31",
+                        "secondary-fixed-dim": "#e7c08d",
+                        "on-secondary-fixed": "#291800",
+                        "tertiary-container": "#00301a",
+                        "on-tertiary-container": "#4aa06f",
+                        "surface": "#f8f9ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-dim": "#d2daeb",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-high": "#e0e9f9",
+                        "surface-container-highest": "#dae3f4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dae3f4",
+                        "surface-tint": "#4a607d",
+                        "on-surface": "#131c28",
+                        "on-surface-variant": "#43474d",
+                        "on-background": "#131c28",
+                        "background": "#f8f9ff",
+                        "outline": "#74777e",
+                        "outline-variant": "#c4c6ce",
+                        "inverse-surface": "#28313d",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-primary": "#b1c8e9",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "page-bg": "#F2F3F5",
+                        "surface-white": "#FFFFFF",
+                        "status-success-bg": "#D7F2E3",
+                        "status-error": "#C0392B",
+                        "border-subtle": "#DADDE1",
+                        "border-success": "#B7DFC6",
+                        "brand-tan": "#C9A574",
+                        "brand-navy": "#122A44",
+                        "brand-slate": "#5B6472",
+                        "brand-success-text": "#1F7A4D",
+                        "primary-fixed-dim": "#b1c8e9"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "24px",
+                        "row-gap": "30px",
+                        "margin-page": "40px"
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "system-ui", "sans-serif"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-page-bg min-h-screen font-sans text-body-md text-on-background relative flex">
+
+    <!-- ================================================================== -->
+    <!-- SIDEBAR NAVIGATION                                                  -->
+    <!-- ================================================================== -->
+    <nav id="sidebar" class="z-30 bg-primary-container border-r border-outline-variant fixed left-0 top-0 h-screen w-[280px] flex flex-col py-margin-page transition-transform duration-300 md:translate-x-0">
+        <!-- Brand -->
+        <div class="px-gutter mb-6">
+            <div class="flex items-center gap-stack-sm mb-unit">
+                <div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-on-secondary font-bold text-lg">M</div>
+                <h1 class="text-headline-md font-headline-md font-extrabold text-on-primary-container">MIVA Tracker</h1>
+            </div>
+            <p class="font-caption text-caption text-on-primary-container/70 ml-[44px]">Academic Management</p>
+        </div>
+
+        <!-- New Course Button -->
+        <button id="sidebar-new-course-btn" class="mx-gutter mb-6 bg-brand-tan text-surface-white rounded-lg py-3 px-4 flex items-center justify-center gap-2 hover:brightness-95 transition-all">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+            <span class="text-label-md font-label-md font-semibold">New Course</span>
+        </button>
+
+        <!-- Navigation Links -->
+        <ul id="nav-links" class="flex flex-col flex-grow">
+            <li>
+                <a class="nav-link active flex items-center gap-stack-md py-stack-md px-gutter transition-all duration-200 cursor-pointer" data-view="dashboard">
+                    <span class="material-symbols-outlined filled">home</span>
+                    <span class="text-label-md font-label-md">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-on-primary-container/70 flex items-center gap-stack-md py-stack-md px-gutter hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-colors cursor-pointer" data-view="allcourses">
+                    <span class="material-symbols-outlined">list_alt</span>
+                    <span class="text-label-md font-label-md">All Courses</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-on-primary-container/70 flex items-center gap-stack-md py-stack-md px-gutter hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-colors cursor-pointer" data-view="search">
+                    <span class="material-symbols-outlined">search</span>
+                    <span class="text-label-md font-label-md">Search</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-on-primary-container/70 flex items-center gap-stack-md py-stack-md px-gutter hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-colors cursor-pointer" data-view="saveload">
+                    <span class="material-symbols-outlined">save</span>
+                    <span class="text-label-md font-label-md">Save/Load Data</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Bottom Links -->
+        <ul class="flex flex-col mt-auto pt-margin-page">
+            <li>
+                <a class="text-on-primary-container/70 flex items-center gap-stack-md py-stack-md px-gutter hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-colors cursor-pointer">
+                    <span class="material-symbols-outlined">school</span>
+                    <span class="text-label-md font-label-md">Student Portal</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- TOP NAVIGATION BAR                                                  -->
+    <!-- ================================================================== -->
+    <header id="topbar" class="fixed z-20 flex justify-between items-center w-full pl-[300px] pr-margin-page h-[64px] border-b border-border-subtle bg-surface top-0">
+        <!-- Mobile menu toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-primary p-2 -ml-2 rounded-lg hover:bg-surface-variant transition-colors mr-3">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <!-- Search (header) -->
+        <div class="flex items-center gap-stack-md">
+            <div class="relative text-on-surface-variant flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-[20px]">search</span>
+                <input id="header-search-input" class="pl-[40px] pr-unit py-stack-sm rounded-lg border border-border-subtle bg-surface-container-lowest text-body-md font-body-md focus:border-primary-container focus:ring-0 outline-none w-[240px] transition-colors" placeholder="Search courses..." type="text" />
+            </div>
+        </div>
+        <!-- Right actions -->
+        <div class="flex items-center gap-gutter">
+            <div class="flex items-center gap-stack-sm">
+                <button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">help</span>
+                </button>
+            </div>
+            <div class="flex items-center gap-stack-sm border-l border-border-subtle pl-gutter">
+                <div class="w-8 h-8 rounded-full bg-surface-container-highest border border-border-subtle flex items-center justify-center text-primary font-bold text-sm">AC</div>
+                <span class="font-label-md text-label-md text-primary hidden md:block">Alex Carter</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- MAIN CONTENT AREA                                                   -->
+    <!-- ================================================================== -->
+    <main id="main-content" class="ml-[280px] pt-[64px] flex-grow min-h-screen">
+        <div class="p-margin-page max-w-[1440px] mx-auto flex flex-col gap-row-gap">
+
+            <!-- ========================================================== -->
+            <!-- VIEW: DASHBOARD                                             -->
+            <!-- ========================================================== -->
+            <section id="view-dashboard" class="view-section active">
+                <!-- Page Header -->
+                <div class="flex justify-between items-end mb-row-gap">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg text-primary mb-unit">My Courses</h2>
+                        <p class="font-body-lg text-body-lg text-outline">Manage your academic schedule and track unit progression.</p>
+                    </div>
+                    <button id="dashboard-new-course-btn" class="bg-secondary text-on-secondary font-label-md text-label-md py-stack-sm px-stack-md rounded-lg flex items-center gap-stack-sm hover:opacity-90 transition-opacity">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        New Course
+                    </button>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-row-gap">
+                    <!-- Total Courses -->
+                    <div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-card-padding flex flex-col gap-stack-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="font-label-md text-label-md text-outline">Total Courses</span>
+                            <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary-container">
+                                <span class="material-symbols-outlined text-[18px]">library_books</span>
+                            </div>
+                        </div>
+                        <span id="stat-total-courses" class="font-headline-lg text-headline-lg text-primary">0</span>
+                    </div>
+                    <!-- Total Units -->
+                    <div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-card-padding flex flex-col gap-stack-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="font-label-md text-label-md text-outline">Total Units</span>
+                            <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary-container">
+                                <span class="material-symbols-outlined text-[18px]">functions</span>
+                            </div>
+                        </div>
+                        <span id="stat-total-units" class="font-headline-lg text-headline-lg text-primary">0</span>
+                    </div>
+                    <!-- Last Saved -->
+                    <div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-card-padding flex flex-col gap-stack-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="font-label-md text-label-md text-outline">Last Saved</span>
+                            <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary-container">
+                                <span class="material-symbols-outlined text-[18px]">update</span>
+                            </div>
+                        </div>
+                        <span id="stat-last-saved" class="font-headline-md text-headline-md text-primary mt-auto">Never</span>
+                    </div>
+                </div>
+
+                <!-- Course Table -->
+                <div id="course-table-container" class="bg-surface-container-lowest border border-border-subtle rounded-lg p-card-padding flex flex-col gap-stack-md">
+                    <div class="flex justify-between items-center pb-stack-md border-b border-border-subtle">
+                        <h3 class="font-headline-sm text-headline-sm text-primary">Current Semester</h3>
+                        <span id="course-count-badge" class="text-label-sm font-label-sm text-outline"></span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-border-subtle">
+                                    <th class="py-stack-sm px-unit font-label-sm text-label-sm text-outline font-normal w-[15%]">Course Code</th>
+                                    <th class="py-stack-sm px-unit font-label-sm text-label-sm text-outline font-normal w-[45%]">Course Title</th>
+                                    <th class="py-stack-sm px-unit font-label-sm text-label-sm text-outline font-normal w-[20%]">Units</th>
+                                    <th class="py-stack-sm px-unit font-label-sm text-label-sm text-outline font-normal w-[20%] text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="course-table-body">
+                                <!-- Rows populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Empty State (shown when no courses) -->
+                <div id="empty-state" class="hidden bg-surface-container-lowest border border-border-subtle rounded-lg p-card-padding flex flex-col items-center justify-center text-center py-[80px]">
+                    <div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center mb-stack-md">
+                        <span class="material-symbols-outlined text-4xl text-primary-container">menu_book</span>
+                    </div>
+                    <h4 class="font-headline-md text-headline-md text-primary mb-unit">No courses added yet</h4>
+                    <p class="font-body-md text-body-md text-outline max-w-[400px] mb-stack-md">Your academic tracker is currently empty. Get started by adding your first course to begin managing your schedule and total units.</p>
+                    <button id="empty-state-add-btn" class="bg-secondary text-on-secondary font-label-md text-label-md py-stack-sm px-stack-md rounded-lg flex items-center gap-stack-sm hover:opacity-90 transition-opacity">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Your First Course
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW: SEARCH                                                -->
+            <!-- ========================================================== -->
+            <section id="view-search" class="view-section">
+                <div class="mb-row-gap">
+                    <h2 class="text-headline-lg font-headline-lg text-primary mb-2">Search Courses</h2>
+                    <p class="text-body-md font-body-md text-on-surface-variant">Find specific courses by code to view details. Uses recursive search.</p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="bg-surface-white rounded-lg border border-border-subtle p-card-padding mb-row-gap">
+                    <div class="relative w-full max-w-2xl">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-outline">search</span>
+                        </div>
+                        <input id="search-input" class="block w-full pl-10 pr-24 py-2 border border-border-subtle rounded-lg leading-5 bg-surface-white placeholder-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container text-sm transition-colors h-[40px] text-body-md font-body-md text-on-surface" placeholder="Search by course code..." type="text" />
+                        <div class="absolute inset-y-0 right-0 pr-2 flex items-center">
+                            <button id="search-btn" class="bg-primary-container text-on-primary rounded px-3 py-1 text-label-sm font-label-sm hover:opacity-90 transition-opacity">Search</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Results Container -->
+                <div id="search-results-container" class="hidden">
+                    <h3 id="search-results-title" class="text-headline-sm font-headline-sm text-primary mb-stack-md"></h3>
+                    <div class="bg-surface-white rounded-lg border border-border-subtle overflow-hidden">
+                        <table class="min-w-full divide-y divide-border-subtle">
+                            <thead class="bg-surface-container-low">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Course Code</th>
+                                    <th class="px-6 py-3 text-left text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Course Title</th>
+                                    <th class="px-6 py-3 text-left text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Units</th>
+                                    <th class="px-6 py-3 text-right text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="search-results-body" class="bg-surface-white divide-y divide-border-subtle">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- No Results State -->
+                <div id="search-no-results" class="hidden">
+                    <h3 class="text-headline-sm font-headline-sm text-primary mb-stack-md">Search Results</h3>
+                    <div class="bg-surface-white rounded-lg border border-border-subtle p-[60px] flex flex-col items-center justify-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-error-container/20 flex items-center justify-center mb-stack-md border border-status-error/30">
+                            <span class="material-symbols-outlined text-status-error text-3xl">search_off</span>
+                        </div>
+                        <p class="text-headline-sm font-headline-sm text-on-surface mb-1">No course found with that code</p>
+                        <p id="search-no-results-query" class="text-body-md font-body-md text-outline"></p>
+                        <button id="clear-search-btn" class="mt-stack-md text-primary-container border border-primary-container rounded-lg px-4 py-2 text-label-md font-label-md hover:bg-surface-container-high transition-colors">Clear Search</button>
+                    </div>
+                </div>
+
+                <!-- Search Initial State -->
+                <div id="search-initial" class="bg-surface-white rounded-lg border border-border-subtle p-[60px] flex flex-col items-center justify-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-stack-md">
+                        <span class="material-symbols-outlined text-primary-container text-3xl">manage_search</span>
+                    </div>
+                    <p class="text-headline-sm font-headline-sm text-on-surface mb-1">Enter a course code to search</p>
+                    <p class="text-body-md font-body-md text-outline">The search uses a recursive algorithm to find matching courses.</p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW: ALL COURSES                                           -->
+            <!-- ========================================================== -->
+            <section id="view-allcourses" class="view-section">
+                <!-- Page Header -->
+                <div class="flex justify-between items-end mb-row-gap">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg text-primary mb-unit">All Courses</h2>
+                        <p id="allcourses-subtitle" class="font-body-md text-body-md text-brand-slate">0 courses recorded this semester</p>
+                    </div>
+                    <button id="allcourses-add-btn" class="bg-brand-tan text-brand-navy font-label-md text-label-md font-semibold py-stack-sm px-stack-md rounded-lg flex items-center gap-stack-sm hover:brightness-95 transition-all">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Course
+                    </button>
+                </div>
+
+                <!-- Inline Search + Sort Bar -->
+                <div class="flex items-center gap-stack-sm mb-stack-md">
+                    <div class="flex-1 relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-brand-slate text-[18px]">search</span>
+                        <input id="allcourses-search-input" class="w-full h-[40px] pl-10 pr-4 bg-surface-white border border-border-subtle rounded-lg text-body-md font-body-md text-on-surface placeholder:text-brand-slate focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Search by course code..." type="text" />
+                    </div>
+                    <button id="allcourses-sort-btn" class="h-[40px] flex items-center gap-1.5 bg-surface-white border border-border-subtle rounded-lg px-3 text-body-md font-body-md text-brand-slate hover:border-primary-container transition-colors whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[18px]">swap_vert</span>
+                        <span id="allcourses-sort-label">Sort by code</span>
+                    </button>
+                </div>
+
+                <!-- Course Table -->
+                <div id="allcourses-table-wrapper" class="bg-surface-white border border-border-subtle rounded-lg overflow-hidden">
+                    <table class="w-full border-collapse text-body-md" style="table-layout:fixed;">
+                        <thead>
+                            <tr class="bg-surface-container-low text-brand-slate text-left">
+                                <th class="py-stack-sm px-stack-md font-label-sm text-label-sm uppercase tracking-wider font-medium w-[16%]">Code</th>
+                                <th class="py-stack-sm px-stack-md font-label-sm text-label-sm uppercase tracking-wider font-medium w-[38%]">Title</th>
+                                <th class="py-stack-sm px-stack-md font-label-sm text-label-sm uppercase tracking-wider font-medium w-[12%]">Units</th>
+                                <th class="py-stack-sm px-stack-md font-label-sm text-label-sm uppercase tracking-wider font-medium w-[18%]">Status</th>
+                                <th class="py-stack-sm px-stack-md font-label-sm text-label-sm uppercase tracking-wider font-medium w-[16%] text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allcourses-table-body">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="allcourses-empty" class="hidden bg-surface-white border border-border-subtle rounded-lg p-card-padding flex flex-col items-center justify-center text-center py-[60px]">
+                    <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-stack-md">
+                        <span class="material-symbols-outlined text-3xl text-primary-container">school</span>
+                    </div>
+                    <p class="text-headline-sm font-headline-sm text-on-surface mb-1">No courses yet</p>
+                    <p class="text-body-md font-body-md text-outline max-w-[360px]">Add your first course to get started.</p>
+                </div>
+
+                <!-- Footer Stats -->
+                <div class="flex justify-between items-center mt-stack-md text-caption font-caption text-brand-slate">
+                    <span id="allcourses-showing">Showing 0 of 0 courses</span>
+                    <span id="allcourses-total-units" class="font-medium text-primary">Total units: 0</span>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW: SAVE / LOAD                                           -->
+            <!-- ========================================================== -->
+            <section id="view-saveload" class="view-section">
+                <header class="mb-row-gap">
+                    <h2 class="text-headline-lg font-headline-lg text-primary mb-2">Data Management</h2>
+                    <p class="text-body-lg font-body-lg text-on-surface-variant">Securely export your current course list or import previously saved data.</p>
+                </header>
+
+                <!-- Action Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <!-- Save to File Card -->
+                    <div class="bg-surface-white rounded-lg border border-border-subtle p-card-padding flex flex-col h-full hover:border-brand-navy/30 transition-colors">
+                        <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center mb-stack-md text-primary-container shrink-0">
+                            <span class="material-symbols-outlined filled">download</span>
+                        </div>
+                        <h3 class="text-headline-md font-headline-md text-primary-container mb-2">Save to File</h3>
+                        <p class="text-body-md font-body-md text-on-surface-variant mb-6 flex-1">Export your entire course list, including codes, titles, and units, to a local JSON file for backup or transfer.</p>
+                        <button id="export-btn" class="w-full h-10 bg-brand-tan text-surface-white rounded-lg font-label-md text-label-md hover:brightness-95 transition-all flex items-center justify-center gap-2">
+                            <span>Export Courses</span>
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </button>
+                    </div>
+
+                    <!-- Load from File Card -->
+                    <div class="bg-surface-white rounded-lg border border-border-subtle p-card-padding flex flex-col h-full hover:border-brand-navy/30 transition-colors">
+                        <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center mb-stack-md text-primary-container shrink-0">
+                            <span class="material-symbols-outlined filled">upload</span>
+                        </div>
+                        <h3 class="text-headline-md font-headline-md text-primary-container mb-2">Load from File</h3>
+                        <p class="text-body-md font-body-md text-on-surface-variant mb-4">Import a previously saved course list. Imported courses will be merged with your current data.</p>
+                        <div id="drop-zone" class="drop-zone border-2 border-dashed border-border-subtle rounded-lg p-6 flex flex-col items-center justify-center text-center bg-page-bg/50 mb-6 flex-1 group hover:border-brand-navy/50 hover:bg-page-bg transition-all cursor-pointer">
+                            <span class="material-symbols-outlined text-outline-variant mb-2 group-hover:text-primary-container transition-colors">description</span>
+                            <span class="text-label-sm font-label-sm text-on-surface-variant">Drag and drop a JSON file here, or</span>
+                            <span class="text-label-sm font-label-sm font-bold text-primary-container mt-1">browse files</span>
+                        </div>
+                        <input id="file-input" type="file" accept=".json" class="hidden" />
+                        <button id="choose-file-btn" class="w-full h-10 bg-transparent border border-primary-container text-primary-container rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+                            <span>Choose File</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Log -->
+                <div class="mt-margin-page">
+                    <h3 class="text-headline-sm font-headline-sm text-primary-container mb-stack-md border-b border-border-subtle pb-2">Recent Activity</h3>
+                    <div id="activity-log-container" class="bg-surface-white rounded-lg border border-border-subtle overflow-hidden">
+                        <ul id="activity-log" class="divide-y divide-border-subtle">
+                            <!-- Populated by JavaScript -->
+                        </ul>
+                        <div id="activity-empty" class="p-8 text-center">
+                            <p class="text-body-md font-body-md text-outline">No save/load activity yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- MODAL: ADD NEW COURSE                                               -->
+    <!-- ================================================================== -->
+    <div id="add-course-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-navy/60 backdrop-blur-[2px]">
+        <div class="modal-card bg-surface-white rounded-lg border border-border-subtle w-full max-w-[500px] shadow-2xl overflow-hidden flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-card-padding py-5 border-b border-border-subtle bg-surface-bright">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
+                        <span class="material-symbols-outlined filled">add_circle</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Add New Course</h2>
+                </div>
+                <button id="modal-close-btn" aria-label="Close modal" class="text-outline hover:text-on-surface transition-colors p-1 rounded-full hover:bg-surface-container-highest">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="add-course-form" novalidate>
+                <div class="p-card-padding flex flex-col gap-6 bg-surface-white">
+                    <!-- Course Code -->
+                    <div class="flex flex-col gap-2">
+                        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" for="input-course-code">Course Code <span class="text-status-error">*</span></label>
+                        <input class="h-[40px] px-3 bg-surface-white border border-border-subtle rounded text-on-surface font-body-md focus:outline-none focus:border-brand-navy focus:ring-1 focus:ring-brand-navy transition-colors placeholder:text-outline-variant" id="input-course-code" placeholder="e.g. COS201" type="text" required />
+                        <p class="font-caption text-caption text-outline">Inputs will be automatically capitalized and trimmed.</p>
+                        <p id="error-course-code" class="font-caption text-caption text-status-error hidden"></p>
+                    </div>
+                    <!-- Course Title -->
+                    <div class="flex flex-col gap-2">
+                        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" for="input-course-title">Course Title <span class="text-status-error">*</span></label>
+                        <input class="h-[40px] px-3 bg-surface-white border border-border-subtle rounded text-on-surface font-body-md focus:outline-none focus:border-brand-navy focus:ring-1 focus:ring-brand-navy transition-colors placeholder:text-outline-variant" id="input-course-title" placeholder="e.g. Introduction to Programming" type="text" required />
+                        <p id="error-course-title" class="font-caption text-caption text-status-error hidden"></p>
+                    </div>
+                    <!-- Units -->
+                    <div class="flex flex-col gap-2">
+                        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" for="input-course-units">Units <span class="text-status-error">*</span></label>
+                        <div class="relative">
+                            <input class="h-[40px] px-3 w-full bg-surface-white border border-border-subtle rounded text-on-surface font-body-md focus:outline-none focus:border-brand-navy focus:ring-1 focus:ring-brand-navy transition-colors" id="input-course-units" min="1" max="6" step="0.5" type="number" placeholder="e.g. 3" required />
+                            <span id="error-icon-units" class="material-symbols-outlined filled absolute right-3 top-1/2 -translate-y-1/2 text-status-error pointer-events-none hidden">error</span>
+                        </div>
+                        <p id="error-course-units" class="font-caption text-caption text-status-error hidden"></p>
+                    </div>
+                </div>
+                <!-- Modal Footer -->
+                <div class="px-card-padding py-4 border-t border-border-subtle bg-surface-bright flex items-center justify-end gap-3 rounded-b-lg">
+                    <button id="modal-cancel-btn" class="h-[40px] px-4 bg-transparent border border-brand-slate text-brand-slate font-label-md text-label-md rounded hover:bg-surface-container-highest transition-colors flex items-center justify-center" type="button">
+                        Cancel
+                    </button>
+                    <button class="h-[40px] px-6 bg-brand-tan border-none text-brand-navy font-label-md text-label-md font-semibold rounded-lg hover:brightness-95 transition-all flex items-center justify-center gap-2 shadow-sm" type="submit">
+                        <span class="material-symbols-outlined text-[18px]">save</span>
+                        Save Course
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TOAST CONTAINER                                                     -->
+    <!-- ================================================================== -->
+    <div id="toast-container" class="fixed top-margin-page right-margin-page z-[60] flex flex-col gap-3 pointer-events-none">
+        <!-- Toasts are dynamically inserted here -->
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>

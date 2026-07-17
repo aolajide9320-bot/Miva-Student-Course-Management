@@ -1,0 +1,43 @@
+{
+  "application": "MIVA Course Tracker",
+  "exportDate": "2026-07-16T02:00:00.000Z",
+  "totalCourses": 7,
+  "totalUnits": 16,
+  "courses": [
+    {
+      "code": "COS 201",
+      "title": "Computer Programming I",
+      "units": 3
+    },
+    {
+      "code": "CSC 203",
+      "title": "Discrete Structures",
+      "units": 2
+    },
+    {
+      "code": "ENT 211",
+      "title": "Entrepreneurship and Innovation",
+      "units": 2
+    },
+    {
+      "code": "IFT 211",
+      "title": "Digital Logic Design",
+      "units": 2
+    },
+    {
+      "code": "MIVA-SEN 203",
+      "title": "Software Requirements Engineering",
+      "units": 3
+    },
+    {
+      "code": "MTH 201",
+      "title": "Mathematical Methods I",
+      "units": 2
+    },
+    {
+      "code": "SEN 201",
+      "title": "Introduction to Software Engineering",
+      "units": 2
+    }
+  ]
+}
